@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://aryjaqexfgalxaiseqtp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Obchodné podmienky | Computrax</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:Inter,sans-serif;background:#0b0f1a;color:#f1f5f9;line-height:1.7;margin:0;padding:0}main{max-width:900px;margin:auto;padding:3rem 1.3rem}a{color:#60a5fa}h1,h2{line-height:1.2}h1{font-size:2.2rem}h2{margin-top:2rem;color:#93c5fd}.box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1rem;margin:1rem 0}.muted{color:#94a3b8}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← Späť na obchod</a>
+<h1>Obchodné podmienky</h1>
+<p class="muted">Posledná aktualizácia: <span data-setting="legalUpdated">31.05.2026</span></p>
+<div class="box">Tieto podmienky sú základný vzor pre e-shop Computrax. Pred ostrým predajom odporúčame doplniť presné firemné údaje a nechať text skontrolovať právnikom.</div>
+<h2>1. Predávajúci</h2>
+<p>
+Predávajúci: <span data-setting="companyName">Computrax.sk</span><br>
+Adresa: <span data-setting="companyAddress">Doplň adresu predávajúceho</span><br>
+IČO: <span data-setting="companyId">Doplň IČO</span><br>
+DIČ: <span data-setting="taxId">Doplň DIČ</span><br>
+IČ DPH: <span data-setting="vatId">-</span><br>
+IBAN: <span data-setting="bankAccount">-</span><br>
+E-mail: <span data-setting="email">computerax.sk@gmail.com</span><br>
+Telefón: <span data-setting="phone">0949 835 923</span>
+</p>
+<h2>2. Tovar</h2>
+<p>Predávame najmä repasované počítače a príslušenstvo. Každý kus môže mať individuálny stav, konfiguráciu, počet kusov skladom a záruku uvedenú pri produkte.</p>
+<h2>3. Objednávka</h2>
+<p>Objednávka vzniká odoslaním formulára v košíku. Po odoslaní zákazník dostane potvrdenie e-mailom alebo ho kontaktujeme telefonicky/e-mailom.</p>
+<h2>4. Cena a platba</h2>
+<p>Ceny sú uvedené v eurách. Dostupné spôsoby platby a dopravy sú uvedené v checkout-e alebo v komunikácii po objednávke.</p>
+<h2>5. Doprava</h2>
+<p>Tovar odosielame kuriérom, cez výdajné miesto alebo umožníme osobný odber, ak je ponúknutý v checkout-e.</p>
+<h2>6. Odstúpenie od zmluvy</h2>
+<p>Spotrebiteľ má právo odstúpiť od zmluvy do 14 dní od prevzatia tovaru, ak zákon neustanovuje výnimku.</p>
+<h2>7. Reklamácie</h2>
+<p>Reklamácie riešime podľa <a href="reklamacny-poriadok.html">reklamačného poriadku</a>.</p>
+<h2>8. Ochrana údajov</h2>
+<p>Informácie o spracovaní osobných údajov sú v dokumente <a href="ochrana-udajov.html">Ochrana údajov</a>.</p>
+<h2>9. Kontakt</h2>
+<p>V prípade otázok nás kontaktujte na <span data-setting="email">computerax.sk@gmail.com</span> alebo <span data-setting="phone">0949 835 923</span>.</p>
+</main>
+<script>
+const SB_URL='https://aryjaqexfgalxaiseqtp.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyeWphcWV4ZmdhbHhhaXNlcXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNjk5NzUsImV4cCI6MjA5NTY0NTk3NX0.m6PTVqVvjGWeVGdvSIfbcBPs7OLg_P8MjVw9ziN-_BA';
+const DEFAULT_SETTINGS={companyName:'Computrax.sk',companyAddress:'Doplň adresu predávajúceho',companyId:'Doplň IČO',taxId:'Doplň DIČ',vatId:'-',bankAccount:'-',legalUpdated:'31.05.2026',email:'computerax.sk@gmail.com',phone:'0949 835 923'};
+function applySettings(settings){const merged={...DEFAULT_SETTINGS,...settings};document.querySelectorAll('[data-setting]').forEach(el=>{const value=merged[el.dataset.setting] || '-'; el.textContent=value;});}
+async function loadSettings(){try{const res=await fetch(`${SB_URL}/rest/v1/site_settings?select=settings&key=eq.main&limit=1`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});if(!res.ok)return;const rows=await res.json();applySettings(rows?.[0]?.settings || {});}catch(e){}}
+loadSettings();
+</script>
+</body>
+</html>
